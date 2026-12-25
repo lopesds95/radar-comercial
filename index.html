@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12382d">
+<title>Radar Comercial | Luana Lopes</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">LL</div><div><strong>Radar Comercial</strong><span>Inteligência Comercial & Dados</span></div></div><span class="demo">Demonstração · Dados fictícios</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">Performance de vendas</p><h1>Visão comercial</h1><p>Monitore receita, metas e conversão em um único lugar.</p></div><button id="exportar" class="primary" type="button">↓ Exportar CSV</button></section>
+<section class="filters" aria-label="Filtros">
+<label>Período<select id="mes"><option value="">Todo o semestre</option></select></label>
+<label>Unidade<select id="unidade"><option value="">Todas as unidades</option></select></label>
+<label>Vendedor<select id="vendedor"><option value="">Todos os vendedores</option></select></label>
+<button id="limpar" class="secondary" type="button">Limpar filtros</button>
+</section>
+<p class="scope" id="escopo" aria-live="polite"></p>
+<section class="kpis" aria-label="Indicadores principais">
+<article class="kpi"><p>Faturamento</p><strong id="faturado">—</strong><small id="ganhos"></small></article>
+<article class="kpi"><p>Atingimento da meta</p><strong id="atingimento">—</strong><div class="progress" role="presentation"><div id="progresso"></div></div><small id="meta"></small></article>
+<article class="kpi"><p>Conversão de fechados</p><strong id="conversao">—</strong><small id="fechados"></small></article>
+<article class="kpi"><p>Ticket médio</p><strong id="ticket">—</strong><small>Por negociação ganha</small></article>
+</section>
+<section class="charts">
+<article class="panel trend"><div class="panel-head"><div><h2>Faturamento x meta</h2><p>Comparativo mensal · R$</p></div><div class="legend"><span><i class="actual"></i>Realizado</span><span><i class="goal"></i>Meta</span></div></div><div id="mensal" class="monthly" aria-label="Faturamento mensal comparado às metas"></div></article>
+<article class="panel funnel"><div class="panel-head"><div><h2>Negociações por etapa</h2><p>Distribuição do status atual</p></div></div><div id="etapas"></div><div class="pipeline"><span>Valor do pipeline aberto</span><strong id="pipeline">—</strong></div></article>
+</section>
+<section class="bottom">
+<article class="panel ranking"><div class="panel-head"><div><h2>Desempenho por vendedor</h2><p>Receita, meta e atingimento</p></div><label class="sort">Ordenar<select id="ordem"><option value="faturado">Faturamento</option><option value="atingimento">Atingimento</option><option value="conversao">Conversão</option></select></label></div><div class="scroll"><table><thead><tr><th>Vendedor</th><th>Unidade</th><th>Faturado</th><th>Meta</th><th>Ating.</th><th>Conversão</th></tr></thead><tbody id="ranking"></tbody></table></div></article>
+<article class="panel insights"><div class="panel-head"><div><h2>Insights</h2><p>Gerados pelos indicadores filtrados</p></div></div><ul id="insights"></ul><details><summary>Como os indicadores são calculados</summary><p>Faturamento soma negociações ganhas. Conversão considera ganhos ÷ (ganhos + perdidos). Metas são somadas por mês e vendedor. O pipeline aberto soma valores previstos de oportunidades ainda abertas.</p></details></article>
+</section>
+<footer>Projeto demonstrativo de Luana Lopes · Base sintética, sem informações corporativas.<span>HTML · CSS · JavaScript · SQL</span></footer>
+</main>
+<script src="assets/dados.js"></script><script src="assets/metricas.js"></script><script src="assets/app.js"></script>
+</body></html>
